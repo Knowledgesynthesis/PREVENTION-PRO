@@ -56,7 +56,7 @@ export const RECS: Rec[] = [
     what: 'FIT yearly, stool DNA-FIT every 1–3 y, CT colonography every 5 y, sigmoidoscopy every 5 y (or every 10 y plus yearly FIT), or colonoscopy every 10 y',
     bands: [{ from: 45, to: 49, grade: 'B', label: 'start' }, { from: 50, to: 75, grade: 'A', label: 'any test' }, { from: 76, to: 85, grade: 'C', label: 'selective' }],
     traps: [
-      'A positive stool test means colonoscopy, not a repeat stool test.',
+      'A positive stool test means colonoscopy, ideally within 3–6 months, not a repeat stool test.',
       'Family history changes the start: a parent, sibling or child with CRC or advanced adenoma before 60, or two such relatives at any age, means colonoscopy every 5 y from 40 or 10 y before the youngest diagnosis.',
       'Over 75: weigh health and past screening. Someone never screened gains the most.',
     ],
@@ -71,7 +71,7 @@ export const RECS: Rec[] = [
       if (p.age >= 76 && p.age <= 85) return v('discuss', 'CRC screening only if health and past screening favor it', 'Age 76–85 (C)');
       return null;
     },
-    src: ['uspstf-crc', 'usmstf'],
+    src: ['uspstf-crc', 'usmstf', 'afp-fit'],
   },
   {
     id: 'lung', name: 'Lung cancer', domain: 'cancer', org: 'USPSTF', grade: 'B', year: 2021,
@@ -116,10 +116,11 @@ export const RECS: Rec[] = [
     traps: [
       'Yearly from 40 or with risk (obesity, Black race, high-normal BP). Every 3–5 years for 18–39 without risk and with normal readings.',
       'Confirm with home or ambulatory readings before labeling hypertension.',
+      'Treatment (2025 AHA/ACC): stage 1 gets medicine now if there is heart disease, diabetes, kidney disease or PREVENT CVD risk ≥7.5%, otherwise 3–6 months of lifestyle first. Stage 2 starts two drugs, ideally one pill. Target <130/80.',
       'Categories since 2025: normal <120/80, elevated 120–129/<80, stage 1 130–139 or 80–89, stage 2 ≥140 or ≥90.',
     ],
     check: (p) => (p.age >= 18 ? v('do', p.age >= 40 ? 'BP check every year' : 'BP check every 3–5 years (yearly if at risk)', 'All adults (A)') : null),
-    src: ['uspstf-htn', 'aha-bp'],
+    src: ['uspstf-htn', 'aha-bp', 'aha-bp-risk', 'acc-hbp'],
   },
   {
     id: 'statin', name: 'Statin for primary prevention', domain: 'cardio', org: 'USPSTF', grade: 'B', year: 2022,
@@ -127,7 +128,8 @@ export const RECS: Rec[] = [
     bands: [{ from: 40, to: 75, grade: 'B', label: 'risk ≥10%', only: '≥1 risk factor' }, { from: 76, to: 90, grade: 'I', label: 'insufficient' }],
     traps: [
       'USPSTF uses the Pooled Cohort Equations. The 2026 ACC/AHA guideline uses PREVENT, which gives lower numbers, so its bands are lower (<3%, 3–5%, 5–10%, ≥10%).',
-      'LDL ≥190 mg/dL and established ASCVD are not primary-prevention decisions by risk score.',
+      'LDL ≥190 mg/dL, diabetes at 40–75 and established ASCVD get a statin whatever the risk score.',
+      'Coronary calcium of 0 at borderline or intermediate PREVENT risk lets you defer a statin and recheck in 3–7 years.',
     ],
     check: (p) => {
       if (p.age < 40 || !p.cvdRisk) return null;
@@ -136,7 +138,7 @@ export const RECS: Rec[] = [
       if (p.pce >= 7.5) return v('discuss', 'Statin by shared decision', `10-y risk ${p.pce}% (C)`);
       return v('info', 'No statin by the USPSTF rule', `10-y risk ${p.pce}% (below 7.5%)`);
     },
-    src: ['uspstf-statin', 'acc-lipid'],
+    src: ['uspstf-statin', 'acc-lipid', 'uic-lipid', 'afp-lipid'],
   },
   {
     id: 'lpa', name: 'Lipoprotein(a)', domain: 'cardio', org: 'ACC/AHA', grade: 'Rec', year: 2026,

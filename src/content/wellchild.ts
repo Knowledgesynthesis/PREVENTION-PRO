@@ -15,7 +15,7 @@ export const VISITS: Visit[] = [
   {
     id: 'newborn', label: 'Newborn', m: 0,
     screen: [
-      'State newborn blood screen and hearing screen (follow-up by 1 month if referred)',
+      'State newborn blood screen. Hearing: screen by 1 month, diagnose by 3 months, intervene by 6 months (JCIH 1-3-6)',
       'CCHD pulse oximetry: pass needs SpO2 ≥95% in both right hand and a foot, with ≤3% difference; only 1 repeat if borderline',
       'Bilirubin before discharge (AAP 2022), with follow-up by risk',
     ],
@@ -26,7 +26,7 @@ export const VISITS: Visit[] = [
       'Safe sleep: on the back, firm flat surface, own sleep space in the parents’ room for at least 6 months, nothing soft in the bed',
       'Rear-facing car seat for as long as the seat allows',
     ],
-    src: ['aap-cchd', 'aap-bili', 'cdc-child-notes', 'uspstf-ocular', 'cdc-vitd-infant', 'aap-sleep', 'aap-carseat'],
+    src: ['aap-cchd', 'jcih', 'aap-bili', 'cdc-child-notes', 'uspstf-ocular', 'cdc-vitd-infant', 'aap-sleep', 'aap-carseat'],
   },
   {
     id: 'd3', label: '3–5 days', m: 0.1,

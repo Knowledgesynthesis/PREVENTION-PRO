@@ -96,7 +96,7 @@ export default function Vaccines() {
             </li>
           ))}
         </ol>
-        <Cite ids={['court-stay', 'cdc-jan2026', 'crs-schedule', 'aafp-schedule', 'coverage']} className="mt-3" />
+        <Cite ids={['court-stay', 'cdc-jan2026', 'crs-schedule', 'aap-2026', 'aafp-schedule', 'coverage']} className="mt-3" />
       </Card>
 
       <section>

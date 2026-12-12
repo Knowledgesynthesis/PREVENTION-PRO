@@ -14,13 +14,20 @@ const BP_ZONES = [
 export function BpTool() {
   const [s, setS] = useState(134);
   const [d, setD] = useState(78);
+  const [hi, setHi] = useState(false);
   const cat = bpCategory(s, d);
   const zone = BP_ZONES.find((z) => z.k === cat)!;
+  const tx: { tone: Tone; t: string; w: string } =
+    cat === 'normal' ? { tone: 'ok', t: 'No treatment', w: 'Keep healthy habits and recheck at routine visits.' }
+      : cat === 'elevated' ? { tone: 'info', t: 'Lifestyle only', w: 'Diet, activity, weight, salt and alcohol. No medicine at this level.' }
+        : cat === 'stage1' && hi ? { tone: 'warn', t: 'Medicine plus lifestyle now', w: 'Stage 1 with heart disease, diabetes, kidney disease or PREVENT 10-year CVD risk ≥7.5%. Target <130/80.' }
+          : cat === 'stage1' ? { tone: 'info', t: 'Lifestyle for 3–6 months first', w: 'Start medicine if still ≥130/80 after that. Target <130/80.' }
+            : { tone: 'stop', t: 'Two medicines plus lifestyle', w: 'Start two drug classes, ideally in one pill. Target <130/80.' };
   // plot: x = diastolic 60–110, y = systolic 100–180
   const X = (v: number) => ((v - 60) / 50) * 300;
   const Y = (v: number) => 200 - ((v - 100) / 80) * 200;
   return (
-    <Frame id="bp" title="Read a blood pressure" sub="Categories from the 2025 AHA/ACC guideline (adults and teens 13+). Confirm at home before diagnosing." src={['aha-bp', 'uspstf-htn']}>
+    <Frame id="bp" title="Read a blood pressure" sub="Categories from the 2025 AHA/ACC guideline (adults and teens 13+). Confirm at home before diagnosing." src={['aha-bp', 'aha-bp-risk', 'acc-hbp', 'uspstf-htn']}>
       <div className="grid gap-4 md:grid-cols-[1fr_300px]">
         <svg viewBox="0 0 300 200" className="w-full rounded-xl border" role="img" aria-label={`${s}/${d}: ${zone.label}`}>
           <rect x={0} y={0} width={300} height={200} fill={BP_ZONES[3].color} opacity={0.35} />
@@ -34,7 +41,9 @@ export function BpTool() {
         <div className="space-y-3">
           <Slider label="Systolic" value={s} min={90} max={200} unit=" mmHg" onChange={setS} />
           <Slider label="Diastolic" value={d} min={50} max={120} unit=" mmHg" onChange={setD} />
+          <Toggle label="Higher risk" on={hi} onChange={setHi} hint="Heart disease, diabetes, chronic kidney disease or PREVENT 10-year CVD risk ≥7.5%" />
           <div className="rounded-xl p-3 text-center text-lg font-bold text-white" style={{ background: zone.color }}>{s}/{d}: {zone.label}</div>
+          <Verdict tone={tx.tone} title={`Adults: ${tx.t}`}>{tx.w}</Verdict>
           <ul className="space-y-0.5 text-xs">
             {BP_ZONES.map((z) => <li key={z.k}><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: z.color }} />{z.label}: {z.range}</li>)}
           </ul>
@@ -45,10 +54,10 @@ export function BpTool() {
 }
 
 const ACC_BANDS = [
-  { max: 3, label: 'Low', goal: 'Lifestyle; no LDL goal set for this band' },
-  { max: 5, label: 'Borderline', goal: 'LDL goal <100 mg/dL if treated' },
-  { max: 10, label: 'Intermediate', goal: 'LDL goal <100 mg/dL if treated' },
-  { max: 100, label: 'High', goal: 'LDL goal <70 mg/dL' },
+  { max: 3, label: 'Low', goal: 'Lifestyle first; consider a moderate-intensity statin if LDL is 160–189 mg/dL' },
+  { max: 5, label: 'Borderline', goal: 'Weigh risk enhancers; if treated, moderate intensity with LDL goal <100 mg/dL' },
+  { max: 10, label: 'Intermediate', goal: 'Moderate- to high-intensity statin; LDL goal <100 mg/dL' },
+  { max: 100, label: 'High', goal: 'High-intensity statin; LDL goal <70 mg/dL' },
 ];
 
 /** The same patient through two risk tools. */
@@ -66,7 +75,7 @@ export function StatinTool() {
   const band = ACC_BANDS.find((b) => prev < b.max)!;
   const pos = (v: number) => `${Math.min(100, (v / 20) * 100)}%`;
   return (
-    <Frame id="statin" title="Statin decision: two calculators" sub="USPSTF uses the Pooled Cohort Equations. The 2026 ACC/AHA guideline uses PREVENT, which reads lower, so its bands are lower." src={['uspstf-statin', 'acc-lipid']}>
+    <Frame id="statin" title="Statin decision: two calculators" sub="USPSTF uses the Pooled Cohort Equations. The 2026 ACC/AHA guideline uses PREVENT, which reads lower, so its bands are lower." src={['uspstf-statin', 'acc-lipid', 'uic-lipid', 'afp-lipid']}>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-3">
           <Slider label="Age" value={age} min={30} max={85} onChange={setAge} />
@@ -86,10 +95,13 @@ export function StatinTool() {
             <div className="absolute -top-1 h-9 w-0.5 bg-foreground" style={{ left: pos(prev) }} aria-hidden />
             <div className="mt-1 flex justify-between text-[10px] text-muted-foreground"><span>0</span><span>3</span><span>5</span><span>10</span><span>20%</span></div>
           </div>
-          <Verdict tone={band.label === 'High' ? 'ok' : band.label === 'Low' ? 'info' : 'warn'} title={`ACC/AHA 2026: ${band.label} risk`}>{band.goal}. The band guides whether to start a statin; coronary calcium and Lp(a) refine it.</Verdict>
+          <Verdict tone={band.label === 'High' ? 'ok' : band.label === 'Low' ? 'info' : 'warn'} title={`ACC/AHA 2026: ${band.label} risk`}>{band.goal}. Lp(a) ≥50 mg/dL counts as a risk enhancer.</Verdict>
         </div>
       </div>
-      <p className="mt-3 text-xs text-muted-foreground">LDL ≥190 mg/dL, diabetes at 40–75 and established ASCVD are statin groups regardless of the score. Very-high-risk ASCVD: LDL goal &lt;55 mg/dL.</p>
+      <ul className="mt-3 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
+        <li>Statin whatever the score: LDL ≥190 mg/dL (maximally tolerated statin), diabetes at 40–75 (at least moderate intensity; high if PREVENT ≥10% or several risk factors) and established ASCVD (LDL goal &lt;55 mg/dL).</li>
+        <li>Coronary calcium at borderline or intermediate risk (men 40+, women 45+): a score of 0 lets you defer and recheck in 3–7 years; any score above 0 favors treating.</li>
+      </ul>
     </Frame>
   );
 }
