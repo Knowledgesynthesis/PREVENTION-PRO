@@ -50,13 +50,13 @@ export const CASES: CaseFile[] = [
         prompt: 'He asks how long he can wait.',
         choices: [
           { text: 'Up to 2 years is fine', feedback: 'Risk rises with delays beyond about 9–10 months.' },
-          { text: 'Aim for weeks to a few months; do not let it slide past about 9 months', correct: true, feedback: 'No guideline gives one fixed number; evidence supports not delaying beyond about 9 months.' },
+          { text: 'Ideally within 3–6 months, and not past about 9 months', correct: true, feedback: 'Aim for 3–6 months. Delays of 9–10 months or more are linked to more cancers and later stage.' },
           { text: 'It must be within 48 hours', feedback: 'It is not an emergency, but it should not be delayed.' },
         ],
       },
     ],
-    takeaway: 'A stool test is the first half of a two-step screen. The second half is a timely colonoscopy.',
-    src: ['uspstf-crc', 'corley', 'forbes'],
+    takeaway: 'A stool test is the first half of a two-step screen. The second half is a colonoscopy, ideally within 3–6 months.',
+    src: ['uspstf-crc', 'corley', 'forbes', 'afp-fit'],
   },
   {
     id: 'statin-56m', topic: 'cardio', title: 'Two risk scores, one patient',

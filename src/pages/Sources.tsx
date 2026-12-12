@@ -3,16 +3,11 @@ import { useProgress } from '@/store/progress';
 import { Button } from '@/components/ui/Button';
 
 const NOT_CONFIRMED = [
-  'AAP pages could not be opened directly. AAP schedule details came through AAFP, CIDRAP and HealthyChildren copies.',
-  'USPSTF: final votes taken in November 2026 (including cervical screening and perinatal depression) are not yet published. The app shows the statements in force.',
-  'The 2026 ACC/AHA lipid guideline was read through the ACC release. Risk bands, Lp(a) and LDL goals are confirmed; the statin groups for LDL ≥190 mg/dL and diabetes are carried over from 2018.',
-  'The 2025 AHA/ACC blood pressure guideline was read through the AHA release. Categories are confirmed; the PREVENT threshold for starting medicine in stage 1 is not shown.',
-  'Timing of colonoscopy after a positive stool test: no guideline gives one number. Evidence supports not delaying beyond about 9–10 months.',
-  'ACOG wording for folic acid 4 mg and for starting aspirin before 16 weeks was not re-read; the USPSTF and CDC versions are shown.',
-  'Pregnancy anemia thresholds and iron advice were read through a 2024 guideline that cites ACOG; rubella immunity, urine culture and anatomy-scan timing are standard practice, not re-read.',
-  'Children: newborn blood and hearing screens, bilirubin thresholds, iron from 4 months, hemoglobin at 12 months, and childhood vision and hearing ages were not re-read in full.',
-  'Clesrovimab: recommended by the ACIP whose votes are stayed; CDC and AAP still list it. Its federal status may change with the appeal.',
-  'Adult RSV risk conditions are listed in summary; see the CDC page for the full list.',
+  'AAP 2026 schedule: AAP’s own release confirms it is largely unchanged from August 2025, with flu for all from 6 months and the hepatitis B birth dose. Item details (COVID-19 for all at 6–23 months, HPV from 9–12) were read in AAFP and AAP news copies, not the schedule itself.',
+  'USPSTF: final votes taken in November 2026 (cervical screening, perinatal depression, alcohol) are not yet published. The app shows the statements in force.',
+  'The 2026 ACC/AHA lipid and 2025 AHA/ACC blood pressure guidelines could not be opened in full. Statin groups, intensities, calcium scoring and the 7.5% PREVENT threshold for stage 1 treatment were read in ACC, AHA, AFP and pharmacy summaries.',
+  'Rubella: when to test for immunity in pregnancy was not found in the CDC text; postpartum MMR for non-immune patients is confirmed.',
+  'Children: bilirubin thresholds, iron from 4 months and the exact visit columns on the AAP periodicity chart were not re-read.',
 ];
 
 export default function Sources() {

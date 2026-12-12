@@ -104,7 +104,7 @@ export const SOURCES: Source[] = [
   { id: 'acog-rh-cpu', label: 'ACOG 2024 Clinical Practice Update: Rh testing and RhIG before 12 weeks', year: 2024, url: PM + '39255498/' },
   { id: 'aabb-rhig', label: 'AABB 2024 bulletin: RhIG supply and dosing', year: 2024, url: 'https://www.aabb.org/docs/default-source/default-document-library/resources/association-bulletins/ab24-02.pdf' },
   { id: 'asrm-rh', label: 'ASRM 2026: RhIG in the first trimester', year: 2026, url: 'https://www.asrm.org/practice-guidance/practice-committee-documents/position-statement-on-rhod-immune-globulin-administration-in-the-first-trimester-2026/' },
-  { id: 'anemia-preg', label: 'Anemia in pregnancy guideline (Baylor 2024, citing ACOG PB 233)', year: 2024, url: 'https://www.bcm.edu/sites/default/files/anemia-in-pregnancy.pdf', note: 'ACOG PB 233 text could not be opened; thresholds read in this institutional guideline.' },
+  { id: 'anemia-preg', label: 'Anemia in pregnancy guideline (Baylor 2024, citing ACOG PB 233)', year: 2024, url: 'https://www.bcm.edu/sites/default/files/anemia-in-pregnancy.pdf', note: 'ACOG PB 233 text could not be opened; the same thresholds appear in this guideline and in the Merck Manual citing PB 233.' },
   { id: 'mmwr-hbv', label: 'MMWR 2023: CDC hepatitis B screening and testing recommendations', year: 2023, url: 'https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm' },
   { id: 'mmwr-hcv', label: 'MMWR 2020: CDC hepatitis C screening in adults', year: 2020, url: 'https://www.cdc.gov/mmwr/volumes/69/rr/rr6902a1.htm' },
   { id: 'mmwr-hcv-peds', label: 'MMWR 2023: Testing perinatally exposed infants for hepatitis C', year: 2023, url: 'https://www.cdc.gov/mmwr/volumes/72/rr/rr7204a1.htm' },
@@ -123,7 +123,7 @@ export const SOURCES: Source[] = [
   { id: 'acog-cannabis', label: 'ACOG 2025 Clinical Consensus: cannabis in pregnancy and lactation', year: 2025, url: PM + '40966737/' },
 
   // Children
-  { id: 'aap-periodicity', label: 'AAP/Bright Futures periodicity schedule, 2024 recommendations', year: 2024, url: 'https://www.aap.org/en/practice-management/care-delivery-approaches/periodicity-schedule/', note: 'The schedule PDF could not be opened; the AAP page and the Federal Register notice were used.' },
+  { id: 'aap-periodicity', label: 'AAP/Bright Futures periodicity schedule, 2024 recommendations', year: 2024, url: 'https://www.aap.org/en/practice-management/care-delivery-approaches/periodicity-schedule/', note: 'The 2023 schedule PDF was read; footnotes give the vision, audiometry, HIV and hepatitis C ages.' },
   { id: 'fr-bf', label: 'Federal Register 2024: HRSA update to the Bright Futures schedule', year: 2024, url: 'https://www.federalregister.gov/documents/2024/01/05/2024-00024/update-to-the-bright-futures-periodicity-schedule-as-part-of-the-hrsa-supported-preventive-services' },
   { id: 'aap-cchd', label: 'AAP 2020: Updated CCHD pulse oximetry algorithm', year: 2020, url: PM + '32499387/' },
   { id: 'aap-bili', label: 'AAP 2022: Hyperbilirubinemia guideline', year: 2022, url: PM + '35927462/', note: 'Phototherapy thresholds were not re-read.' },
@@ -142,8 +142,8 @@ export const SOURCES: Source[] = [
   { id: 'aap-drowning', label: 'AAP 2026: Drowning prevention policy statement', year: 2026, url: PM + '42144630/' },
 
   // Adults: cardiometabolic and infection extras
-  { id: 'acc-lipid', label: '2026 ACC/AHA dyslipidemia guideline (ACC press release)', year: 2026, url: 'https://www.acc.org/About-ACC/Press-Releases/2026/03/13/18/01/ACCAHA-Issue-Updated-Guideline-For-Managing-Lipids-Cholesterol', note: 'Read via the ACC release; PREVENT bands, Lp(a) and LDL goals confirmed there.' },
-  { id: 'aha-bp', label: '2025 AHA/ACC high blood pressure guideline (AHA release)', year: 2025, url: 'https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk', note: 'Categories, home BP and target confirmed. The PREVENT drug threshold for stage 1 was not in the text read.' },
+  { id: 'acc-lipid', label: '2026 ACC/AHA dyslipidemia guideline (ACC press release)', year: 2026, url: 'https://www.acc.org/About-ACC/Press-Releases/2026/03/13/18/01/ACCAHA-Issue-Updated-Guideline-For-Managing-Lipids-Cholesterol', note: 'Read via the ACC release; PREVENT bands, Lp(a) and LDL goals confirmed there. Statin groups for LDL ≥190 and diabetes read in the UIC and AFP summaries.' },
+  { id: 'aha-bp', label: '2025 AHA/ACC high blood pressure guideline (AHA release)', year: 2025, url: 'https://newsroom.heart.org/news/new-high-blood-pressure-guideline-emphasizes-prevention-early-treatment-to-reduce-cvd-risk', note: 'Categories, home BP, target and two-drug start for stage 2 confirmed. The 7.5% PREVENT threshold is from the AHA professional page and the ACC clinical summary.' },
   { id: 'mmwr-prep', label: 'MMWR 2025: Lenacapavir for HIV PrEP', year: 2025, url: 'https://www.cdc.gov/mmwr/volumes/74/wr/mm7435a1.htm' },
   { id: 'mmwr-doxy', label: 'MMWR 2024: Doxycycline post-exposure prophylaxis', year: 2024, url: 'https://www.cdc.gov/mmwr/volumes/73/rr/rr7302a1.htm' },
   { id: 'anal-screen', label: 'NIH/HHS 2024: Anal cancer screening in people with HIV', year: 2024, url: 'https://www.oar.nih.gov/update-clinical-guidelines-high-resolution-anoscopy-anal-cancer-screening' },
@@ -167,6 +167,21 @@ export const SOURCES: Source[] = [
   { id: 'niaaa-screen', label: 'NIAAA: Screening for alcohol use (single question)', year: 2024, url: 'https://niaaa.nih.gov/health-professionals-communities/core-resource-on-alcohol/screen-and-assess-use-quick-effective-methods' },
   { id: 'niaaa-defs', label: 'NIAAA: Drinking levels and the standard drink', year: 2024, url: 'https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics-z/alcohol-facts-and-statistics/glossary' },
   { id: 'dga', label: 'Dietary Guidelines for Americans 2025–2030', year: 2026, url: 'https://www.realfood.gov/documents/DGA.pdf' },
+  // Added in the December 2026 detail check
+  { id: 'aha-bp-risk', label: 'AHA Professional: Using risk assessment to guide blood pressure management (PREVENT ≥7.5%)', year: 2025, url: 'https://professional.heart.org/en/science-news/use-of-risk-assessment-to-guide-decision-making-for-blood-pressure-management' },
+  { id: 'acc-hbp', label: 'ACC: New in Clinical Guidance, the 2025 high blood pressure guideline', year: 2025, url: 'https://www.acc.org/latest-in-cardiology/articles/2025/10/01/01/new-in-clinical-guidance-hbp' },
+  { id: 'uic-lipid', label: 'UIC Drug Information Group: key updates in the 2026 ACC/AHA dyslipidemia guideline', year: 2026, url: 'https://dig.pharmacy.uic.edu/faqs/2026-2/may-2026-faqs/what-are-key-updates-from-the-2026-acc-aha-aacvpr-abc-acpm-ada-ags-apha-aspc-nla-pcna-guideline-on-dyslipidemia-management/', note: 'A pharmacy summary that quotes the guideline text; the guideline itself could not be opened.' },
+  { id: 'afp-lipid', label: 'AFP 2026 editorial: Assessing the 2026 ACC/AHA dyslipidemia guideline', year: 2026, url: 'https://www.aafp.org/afp/2026/1100/editorials-assessing-acc-aha-dyslipidemia-guideline' },
+  { id: 'afp-fit', label: 'AFP 2025 editorial: Maximizing the benefits of noninvasive colorectal cancer screening', year: 2025, url: 'https://www.aafp.org/afp/2025/0900/editorials-noninvasive-colorectal-cancer-screening' },
+  { id: 'jcih', label: 'JCIH 2019 position statement: Early hearing detection and intervention (executive summary)', year: 2019, url: 'https://www.jcih.org/JCIH_2019_Executive_Summary.pdf' },
+  { id: 'acog-asa', label: 'ACOG Committee Opinion 743: Low-dose aspirin use during pregnancy', year: 2018, url: 'https://www.healthcare.uiowa.edu/familymedicine/fpinfo/OB/Guidelines%20Between%20FM%20and%20OB_files/Low%20dose%20ASA%20in%20pregnancy%20(2018).pdf', note: 'Read in a hosted copy of the ACOG text.' },
+  { id: 'uspstf-asb', label: 'USPSTF 2019: Screening for asymptomatic bacteriuria', year: 2019, url: U + 'asymptomatic-bacteriuria-in-adults-screening' },
+  { id: 'cdc-rubella-preg', label: 'CDC: Pregnancy and rubella', year: 2025, url: 'https://www.cdc.gov/rubella/pregnancy' },
+  { id: 'cdc-rsv-adult', label: 'CDC: RSV vaccine guidance for adults', year: 2026, url: 'https://www.cdc.gov/rsv/hcp/vaccine-clinical-guidance/adults.html' },
+  { id: 'aafp-rsv-2026', label: 'AAFP 2026–27 RSV immunization guidance', year: 2026, url: 'https://www.aafp.org/assets/image/upload/v1791920857/pdf_2026_through_2027_rsv_guidance.pdf' },
+  { id: 'immunize-rsv', label: 'Immunize.org: CDC recommendations for RSV preventive antibodies (updated November 2026)', year: 2026, url: 'https://www.immunize.org/ask-experts/what-is-the-cdc-recommendation-for-rsv-preventive-antibody-products/' },
+  { id: 'aap-2026', label: 'AAP news release: 2026 childhood and adolescent immunization schedule', year: 2026, url: 'https://www.aap.org/en/news-room/news-releases/aap/2026/american-academy-of-pediatric-issues-recommended-childhood-and-adolescent-immunization-schedule-for-2026/' },
+  { id: 'acog-us', label: 'ACOG Practice Bulletin 175: Ultrasound in pregnancy (as quoted in Aetna policy 0199)', year: 2016, url: 'https://www.aetna.com/cpb/medical/data/100_199/0199.html', note: 'ACOG text not opened; its timing statement read as quoted in this policy.' },
 ];
 
 export const SRC: Record<string, Source> = Object.fromEntries(SOURCES.map((s) => [s.id, s]));

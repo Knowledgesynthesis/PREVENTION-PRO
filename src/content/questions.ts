@@ -32,7 +32,7 @@ export const QUESTIONS: Question[] = [
     'He has 22 pack-years, but screening applies only within 15 years of quitting. He quit 18 years ago.', ['uspstf-lung']),
   q('c4', 'cancer', 'A FIT result is positive in a 61-year-old. Next step:',
     ['Repeat the FIT in a month', 'Multitarget stool DNA test', 'Colonoscopy', 'CT colonography'], 2,
-    'Positive stool tests need colonoscopy for screening to work. Delays beyond about 9–10 months are linked to more advanced cancer.', ['uspstf-crc', 'corley', 'forbes']),
+    'Positive stool tests need colonoscopy for screening to work, ideally within 3–6 months. Delays of 9–10 months or more are linked to more advanced cancer.', ['uspstf-crc', 'corley', 'forbes', 'afp-fit']),
   q('c5', 'cancer', 'A 35-year-old’s father had colorectal cancer at 52. When should she start, and with what?',
     ['At 45, any test', 'At 40, colonoscopy every 5 years', 'At 42 (10 years before 52), colonoscopy every 5 years', 'At 50, colonoscopy every 10 years'], 1,
     'One first-degree relative under 60: colonoscopy every 5 years from 40 or 10 years before the youngest diagnosis, whichever is earlier. 40 comes before 42.', ['usmstf']),

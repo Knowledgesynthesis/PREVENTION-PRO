@@ -46,14 +46,14 @@ export function RsvLab() {
   const [hr, setHr] = useState(false);
   const r = rsvMab(mo, mat, hr, kg);
   return (
-    <Frame id="rsvmab" title="Infant RSV antibody" sub="For the RSV season (about October–March). Nirsevimab is dosed by weight; clesrovimab is one dose." src={['mmwr-rsv-infant', 'lbl-nirsevimab', 'cdc-rsv']}>
+    <Frame id="rsvmab" title="Infant RSV antibody" sub="For the RSV season (about October–March). Nirsevimab is dosed by weight; clesrovimab is one dose." src={['mmwr-rsv-infant', 'lbl-nirsevimab', 'cdc-rsv', 'immunize-rsv']}>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="space-y-2">
           <Slider label="Age" value={mo} min={0} max={24} unit=" mo" onChange={setMo} />
           {mo < 8 && <Slider label="Weight" value={kg} min={1.5} max={10} step={0.1} unit=" kg" onChange={setKg} />}
           {mo < 8 && <Toggle label="Mother got RSV vaccine in pregnancy" on={mat !== null} onChange={(v) => setMat(v ? 20 : null)} />}
           {mo < 8 && mat !== null && <Slider label="Days from maternal vaccine to birth" value={mat} min={0} max={60} onChange={setMat} />}
-          {mo >= 8 && <Toggle label="High risk for the second season" on={hr} onChange={setHr} hint="Chronic lung disease of prematurity still needing therapy, severe immunocompromise, cystic fibrosis with severe disease, American Indian or Alaska Native" />}
+          {mo >= 8 && <Toggle label="High risk for the second season" on={hr} onChange={setHr} hint="Chronic lung disease of prematurity needing support in the 6 months before the season, severe immunocompromise, severe cystic fibrosis (prior hospital stay, lasting imaging changes or weight-for-length below the 10th percentile), American Indian or Alaska Native" />}
         </div>
         <Verdict tone={r.give ? 'ok' : 'info'} title={r.give ? r.dose : 'Not indicated'}>{r.why}</Verdict>
       </div>
